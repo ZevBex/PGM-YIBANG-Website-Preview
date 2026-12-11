@@ -259,3 +259,168 @@
   .contact-full-rfq-link,
   .project-quick-contact-link{font-size:8px}
 }
+
+/* Quick Contact submission confirmation */
+.contact-confirmation-page {
+  --confirmation-header-height: 88px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-confirmation-page .site-header {
+  background: var(--navy);
+}
+
+.contact-confirmation-main {
+  --confirmation-gutter: clamp(38px, 6vw, 82px);
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--confirmation-header-height) + var(--confirmation-gutter)) 18px var(--confirmation-gutter);
+  background: radial-gradient(ellipse at 50% 0%, #faf7ef, transparent 74%), #eeebe3;
+}
+
+.contact-confirmation-card {
+  position: relative;
+  width: min(100%, 720px);
+  padding: clamp(36px, 5vw, 62px) clamp(18px, 5vw, 58px) clamp(27px, 4vw, 42px);
+  border: 1px solid #e3ded2;
+  border-radius: 20px;
+  background: #fffdfa;
+  box-shadow: 0 18px 46px rgba(7, 21, 34, .09), 0 3px 8px rgba(7, 21, 34, .04);
+  color: var(--ink);
+  text-align: center;
+}
+
+.contact-confirmation-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 52px;
+  height: 3px;
+  margin-inline: auto;
+  border-radius: 0 0 3px 3px;
+  background: var(--gold);
+  content: "";
+}
+
+.contact-confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 23px;
+  border: 1px solid #d8e4da;
+  border-radius: 50%;
+  background: #eaf0e9;
+  color: #265941;
+  font-family: 'Segoe UI Symbol', var(--sans);
+  font-size: 27px;
+}
+
+.contact-confirmation-card h1 {
+  --zh-title-line-length: 5;
+  margin: 0;
+  font: 400 clamp(2.1rem, 5.4vw, 4rem)/1.08 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+body[data-lang="zh"] .contact-confirmation-card h1 {
+  font-family: var(--sans);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+
+.contact-confirmation-copy {
+  max-width: 390px;
+  margin: 17px auto 30px;
+  color: #4c5a65;
+  font-size: 15px;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.contact-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-confirmation-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  min-width: 154px;
+  padding: 10px 19px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.contact-confirmation-home {
+  background: var(--navy-2);
+  color: #fff;
+}
+
+.contact-confirmation-home:hover {
+  background: #254459;
+}
+
+.contact-confirmation-whatsapp {
+  border-color: #d5d0c5;
+  color: var(--navy-2);
+}
+
+.contact-confirmation-whatsapp:hover {
+  border-color: #ad9d7d;
+  background: #f4efe4;
+}
+
+.contact-confirmation-email {
+  width: min(100%, 360px);
+  margin: 28px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid #e9e4da;
+  color: #4c5a65;
+  font-size: 13px;
+}
+
+.contact-confirmation-email a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #aa9e87;
+  text-underline-offset: 4px;
+}
+
+.contact-confirmation-card a:focus-visible {
+  outline: 2px solid #8e6e36;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .contact-confirmation-page {
+    --confirmation-header-height: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-confirmation-card {
+    border-radius: 14px;
+  }
+
+  .contact-confirmation-actions {
+    flex-direction: column;
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
+
+  .contact-confirmation-button {
+    min-width: 0;
+  }
+}
