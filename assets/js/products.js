@@ -1,10 +1,150 @@
-window.GOLF_PRODUCTS = [
- {id:'driver-series',name:'Driver Series',nameZh:'一号木系列',category:'drivers',enquiryValue:'Drivers',label:'DRIVERS',labelZh:'一号木',image:'assets/images/driver.svg',detailImage:'assets/images/ai-placeholders/v918-woods.png',summary:'Explore driver configurations developed around distance, launch preferences and player requirements.',summaryZh:'围绕击球距离、弹道偏好及球员需求，探索不同的一号木配置方案。',features:['Clubhead design and finish options','Shaft material and flex selection','Grip, logo and packaging customization'],featuresZh:['杆头设计与表面处理选项','杆身材质及硬度选择','握把、Logo 与包装定制'],detail:'A driver range tailored to your market starts with the player profile and the performance characteristics you want to prioritize. Discuss head design, shaft and grip combinations, finish and brand presentation with our team.',detailZh:'适合您目标市场的一号木系列，应从目标球员画像及核心性能需求出发。欢迎与我们讨论杆头设计、杆身与握把组合、表面处理及品牌呈现方案。'},
- {id:'fairway-woods',name:'Fairway Wood Series',nameZh:'球道木系列',category:'fairway-woods',enquiryValue:'Fairway Woods',label:'FAIRWAY WOODS',labelZh:'球道木',image:'assets/images/fairway.svg',detailImage:'assets/images/ai-placeholders/v918-woods.png',summary:'Versatile fairway wood solutions for different player profiles and product line strategies.',summaryZh:'面向不同球员类型及产品线规划的多样化球道木解决方案。',features:['Loft and configuration discussion','Shaft and grip options','Custom branding and finish direction'],featuresZh:['杆面倾角及配置方案讨论','杆身与握把选项','品牌标识与表面处理定制'],detail:'Build a fairway wood offering that complements your range. Product configuration and available options are reviewed according to your target customer and project specification.',detailZh:'打造与现有产品系列相匹配的球道木产品。我们将根据目标客户及项目规格，评估产品配置与可选方案。'},
- {id:'hybrid-series',name:'Hybrid Series',nameZh:'铁木杆系列',category:'hybrids',enquiryValue:'Hybrids',label:'HYBRIDS',labelZh:'铁木杆',image:'assets/images/hybrid.svg',detailImage:'assets/images/ai-placeholders/v918-irons-hybrids.png',summary:'Hybrid club options designed to bridge the gap between woods and irons in a coordinated range.',summaryZh:'衔接木杆与铁杆的铁木杆产品方案，可融入完整球杆系列。',features:['Head design and loft configuration','Shaft and grip selection','Set matching and branding options'],featuresZh:['杆头设计与倾角配置','杆身与握把选择','套杆搭配及品牌定制方案'],detail:'Hybrid configurations can be planned as part of a complete set or as an individual product line. Share your preferred player profile and range requirements for a tailored discussion.',detailZh:'铁木杆可作为全套球杆的组成部分，也可独立规划为产品系列。欢迎提供目标球员画像及产品线需求，以便进一步讨论定制方案。'},
- {id:'iron-sets',name:'Iron Set Series',nameZh:'铁杆组系列',category:'irons',enquiryValue:'Irons',label:'IRONS',labelZh:'铁杆',image:'assets/images/irons.svg',detailImage:'assets/images/ai-placeholders/v918-irons-hybrids.png',summary:'Iron set solutions with configurable product details, components and brand presentation.',summaryZh:'支持产品细节、部件配置及品牌呈现定制的铁杆组方案。',features:['Set composition and specification review','Shaft, grip and finish options','Logo and packaging customization'],featuresZh:['套杆组成及产品规格确认','杆身、握把及表面处理选项','Logo 与包装定制'],detail:'From individual iron models to coordinated sets, define the product direction around your market, intended player and preferred configuration.',detailZh:'从单支铁杆到成套铁杆组合，可根据目标市场、目标球员及所需配置共同确定产品方向。'},
- {id:'wedge-series',name:'Wedge Series',nameZh:'挖起杆系列',category:'wedges',enquiryValue:'Wedges',label:'WEDGES',labelZh:'挖起杆',image:'assets/images/wedges.svg',detailImage:'assets/images/ai-placeholders/v918-wedges.png',summary:'Wedge options for brands developing a more complete short-game product offering.',summaryZh:'为希望完善短杆产品线的品牌提供多种挖起杆方案。',features:['Loft and sole configuration discussion','Head finish and groove detail review','Shaft, grip and brand customization'],featuresZh:['杆面倾角及底部研磨配置讨论','杆头表面处理与沟槽细节确认','杆身、握把及品牌定制'],detail:'A wedge range can be developed around the short-game needs of your target players. Discuss loft combinations, sole concepts, finishes, components and branding requirements with our team.',detailZh:'挖起杆系列可围绕目标球员的短杆需求进行开发。欢迎与我们讨论倾角组合、杆底设计、表面处理、部件及品牌定制要求。'},
- {id:'zero-torque-putter',name:'Zero Torque Putter Series',nameZh:'零扭矩推杆系列',category:'putters',enquiryValue:'Putters',label:'PUTTERS',labelZh:'推杆',image:'assets/images/putter.svg',detailImage:'assets/images/ai-placeholders/v918-putters.png',summary:'Putter development options focused on head design, balance concepts and visual identity.',summaryZh:'聚焦杆头设计、平衡理念及外观识别的推杆开发方案。',features:['Head shape and material discussion','Weight and finish options','Shaft, grip and logo customization'],featuresZh:['杆头形状与材料方案讨论','重量配置及表面处理选项','杆身、握把及 Logo 定制'],detail:'Putter projects benefit from a clear brief covering head design, balance preferences, materials, finish and intended player. Final specifications are confirmed during project development.',detailZh:'推杆项目需要明确杆头设计、平衡偏好、材料、表面处理及目标球员等需求。最终规格将在项目开发阶段确认。'},
- {id:'complete-golf-sets',name:'Complete Golf Set Solutions',nameZh:'全套高尔夫球杆方案',category:'sets',enquiryValue:'Complete Golf Sets',label:'COMPLETE SETS',labelZh:'全套球杆',image:'assets/images/complete-set.svg',detailImage:'assets/images/ai-placeholders/v918-complete-set.png',summary:'Coordinated golf club sets for brands, retailers and distributors serving different player segments.',summaryZh:'面向不同球员群体的成套球杆组合，适合品牌商、零售商及经销商。',features:['Club combination and set composition','Bag and accessory coordination where required','Branding and retail packaging options'],featuresZh:['球杆组合及套装内容规划','按需搭配球包及相关配件','品牌标识与零售包装方案'],detail:'Create a coordinated golf set around your customer segment, product positioning and target market. Set contents and components are confirmed project by project.',detailZh:'围绕目标客户群体、产品定位及目标市场打造完整套杆方案。套装内容与部件配置将根据具体项目确认。'},
- {id:'junior-golf-clubs',name:'Junior Golf Club Series',nameZh:'青少年高尔夫球杆系列',category:'junior',enquiryValue:'Junior Golf Clubs',label:'JUNIOR GOLF',labelZh:'青少年球杆',image:'assets/images/kids.svg',detailImage:'assets/images/ai-placeholders/v918-junior.png',summary:'Junior club range options for beginner and developing players, with age- and height-based configurations.',summaryZh:'面向初学及成长阶段球员的青少年球杆方案，可根据年龄与身高规划配置。',features:['Player height and age range discussion','Set composition and color options','Branding and packaging customization'],featuresZh:['球员身高与年龄范围讨论','套杆组成及颜色选项','品牌标识与包装定制'],detail:'Junior golf products should be matched to the intended player size and skill level. Share your target age or height range and preferred set composition to discuss suitable options.',detailZh:'青少年球杆应与目标球员的身高及技术水平相匹配。欢迎提供目标年龄或身高范围，以及期望的套杆组成，以便讨论合适方案。'}
-];
+(() => {
+  const html = document.documentElement;
+  html.classList.add('js-ready');
+
+  const filter = document.getElementById('product-filter');
+  const cards = [...document.querySelectorAll('.product-card')];
+  const count = document.getElementById('collection-count');
+  const prev = document.getElementById('page-prev');
+  const next = document.getElementById('page-next');
+  const pageStatus = document.getElementById('page-status');
+  const pageNumbers = document.getElementById('page-numbers');
+  const translatedLabels = [...document.querySelectorAll('[data-zh-label]')].map(element => {
+    const attribute = ['aria-label', 'alt'].find(name => element.hasAttribute(name));
+    const english = attribute ? element.getAttribute(attribute) : element.textContent;
+    return { element, attribute, english };
+  });
+  const translatedImages = document.querySelectorAll('.product-card img[data-zh-src][data-en-src]');
+
+  function updateLanguageLabels() {
+    const chinese = document.body.dataset.lang === 'zh';
+    for (const { element, attribute, english } of translatedLabels) {
+      const label = chinese ? element.dataset.zhLabel : english;
+      if (attribute) element.setAttribute(attribute, label);
+      else element.textContent = label;
+    }
+    translatedImages.forEach(image => {
+      const source = chinese ? image.dataset.zhSrc : image.dataset.enSrc;
+      if (image.getAttribute('src') !== source) image.src = source;
+    });
+  }
+
+  updateLanguageLabels();
+  new MutationObserver(updateLanguageLabels).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-lang']
+  });
+
+  const pageSize = 6;
+  let currentPage = 1;
+  let activeCategory = 'all';
+  const requestedCategory = new URLSearchParams(window.location.search).get('category');
+  if (requestedCategory && [...(filter?.options || [])].some(option => option.value === requestedCategory)) {
+    activeCategory = requestedCategory;
+    if (filter) filter.value = requestedCategory;
+  }
+
+  function matchingCards() {
+    return cards.filter(card => activeCategory === 'all' || card.dataset.category === activeCategory);
+  }
+
+  function updateCount(total, start, end) {
+    const en = total === 0
+      ? 'NO PRODUCT RANGES FOUND'
+      : `SHOWING ${start}–${end} OF ${total} PRODUCT RANGES`;
+    const zh = total === 0
+      ? '没有找到匹配的产品系列'
+      : `正在显示 ${total} 个产品系列中的 ${start}–${end} 个`;
+    if (count) count.innerHTML = `<span class="lang-en">${en}</span><span class="lang-zh">${zh}</span>`;
+  }
+
+  function updatePagination(totalPages) {
+    if (!pageNumbers || !prev || !next || !pageStatus) return;
+    pageNumbers.innerHTML = '';
+    pageNumbers.hidden = totalPages <= 1;
+    for (let page = 1; page <= totalPages; page += 1) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `page-number${page === currentPage ? ' is-active' : ''}`;
+      button.textContent = String(page).padStart(2, '0');
+      button.dataset.page = String(page);
+      if (page === currentPage) button.setAttribute('aria-current', 'page');
+      button.addEventListener('click', () => {
+        currentPage = page;
+        render();
+      });
+      pageNumbers.appendChild(button);
+    }
+    prev.disabled = currentPage <= 1;
+    next.disabled = currentPage >= totalPages;
+    pageStatus.textContent = `${String(currentPage).padStart(2, '0')} / ${String(Math.max(totalPages, 1)).padStart(2, '0')}`;
+    const pagination = document.querySelector('.product-pagination');
+    if (pagination) pagination.hidden = totalPages <= 1;
+  }
+
+  function render() {
+    const matches = matchingCards();
+    const total = matches.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
+    const first = (currentPage - 1) * pageSize;
+    const last = first + pageSize;
+
+    cards.forEach(card => { card.hidden = true; });
+    matches.slice(first, last).forEach(card => { card.hidden = false; });
+
+    updateCount(total, total ? first + 1 : 0, Math.min(last, total));
+    updatePagination(totalPages);
+  }
+
+  filter?.addEventListener('change', () => {
+    activeCategory = filter.value;
+    currentPage = 1;
+    render();
+
+    const url = new URL(window.location.href);
+    if (activeCategory === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', activeCategory);
+    url.searchParams.set('lang', document.body.dataset.lang || 'en');
+    url.hash = 'collection';
+
+    try {
+      window.history.replaceState(window.history.state, '', url.href);
+    } catch {
+      window.location.replace(url.href);
+    }
+  });
+
+  prev?.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage -= 1;
+      render();
+    }
+  });
+
+  next?.addEventListener('click', () => {
+    const totalPages = Math.max(1, Math.ceil(matchingCards().length / pageSize));
+    if (currentPage < totalPages) {
+      currentPage += 1;
+      render();
+    }
+  });
+
+  render();
+
+  const revealTargets = document.querySelectorAll('.collection-heading, .product-development-inner, .product-contact-inner');
+  revealTargets.forEach(element => element.classList.add('products-reveal'));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -25px 0px' });
+    revealTargets.forEach(element => observer.observe(element));
+  } else {
+    revealTargets.forEach(element => element.classList.add('is-visible'));
+  }
+})();
