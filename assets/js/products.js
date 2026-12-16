@@ -132,7 +132,7 @@
 
   render();
 
-  const revealTargets = document.querySelectorAll('.collection-heading, .product-development-inner, .product-contact-inner');
+  const revealTargets = document.querySelectorAll('.collection-heading, .product-contact-inner');
   revealTargets.forEach(element => element.classList.add('products-reveal'));
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
