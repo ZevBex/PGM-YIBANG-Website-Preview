@@ -587,6 +587,10 @@
     else relatedGrid.remove();
   }
 
+  const studioLink = document.querySelector('.detail-summary .cs-entry');
+  if (studioLink && ['driver','fairway','hybrid','irons','wedges','putter'].includes(category.id)) {
+    studioLink.href = `oem-odm.html?club=${category.id}&lang=${document.body.dataset.lang}#club-studio`;
+  }
   const backLink = document.getElementById('detail-back-link');
   if (backLink) backLink.href = `products.html?category=${encodeURIComponent(category.id)}#collection`;
   const contactLink = document.getElementById('detail-contact-link');

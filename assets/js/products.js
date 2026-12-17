@@ -5,6 +5,7 @@
   const filter = document.getElementById('product-filter');
   const cards = [...document.querySelectorAll('.product-card')];
   const count = document.getElementById('collection-count');
+  const empty = document.getElementById('collection-empty');
   const prev = document.getElementById('page-prev');
   const next = document.getElementById('page-next');
   const pageStatus = document.getElementById('page-status');
@@ -93,6 +94,12 @@
     cards.forEach(card => { card.hidden = true; });
     matches.slice(first, last).forEach(card => { card.hidden = false; });
 
+    empty.hidden = total > 0;
+    if (!total) {
+      const params = new URLSearchParams({ type: 'product-inquiry', source: 'products', lang: document.body.dataset.lang });
+      if (activeCategory !== 'all') params.set('category', activeCategory);
+      empty.querySelector('a').href = 'contact.html?' + params + '#project-inquiry-form';
+    }
     updateCount(total, total ? first + 1 : 0, Math.min(last, total));
     updatePagination(totalPages);
   }
