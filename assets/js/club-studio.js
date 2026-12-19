@@ -109,7 +109,7 @@
     </div>
     <div class="cs-guide">
       <span class="cs-count" role="status"></span>
-      <p class="cs-privacy">${pair(['建议使用透明底 PNG。实际大小和移动范围随印刷区域及旋转角度调整。咨询时自动带入原图和效果图。','Use a transparent PNG. Size and movement depend on the print area and rotation. Your inquiry includes originals and previews.'])}</p>
+      <p class="cs-privacy">${pair(['单指拖动 LOGO，双指捏合或张开调整大小。电脑端可用滚轮调整大小。拖动空白处旋转球杆。咨询时自动带入原图和效果图。','Drag a logo to move it. Pinch or scroll over it to resize. Drag elsewhere to rotate. Your inquiry includes originals and previews.'])}</p>
     </div>
   </div>`;
   root.innerHTML=`<div class="cs-inner">
@@ -400,6 +400,15 @@
   // The product list can be rewritten by the catalog exporter.
   document.querySelectorAll('.club-category').forEach(button=>button.addEventListener('click',()=>selectClub(button.dataset.category)));
   const pointers=new Map();
+  let logoDrag=null,logoPinch=null;
+  function activateMark(hit){
+    const d=design();
+    if(!hit||!d.marks[hit.key])return;
+    d.part=Object.keys(d.groups).find(part=>d.groups[part].includes(hit.key));
+    d.chosen[d.part]=hit.key;
+    if(current()===hit.key)syncLogo();
+    return currentMark();
+  }
   function touchPair(){
     const [a,b]=pointers.values(),x=b.clientX-a.clientX,y=b.clientY-a.clientY;
     return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,span:Math.hypot(x,y),angle:Math.atan2(y,x)};
@@ -407,7 +416,18 @@
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('pointerdown',e=>{
     if(!viewer||pointers.size>=2)return;
+    if(!pointers.size){
+      logoDrag=!moveMode&&!e.shiftKey&&e.button===0?viewer.pickMark(e):null;
+      if(logoDrag)activateMark(logoDrag);
+    }
     rotate(false);canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);
+    if(pointers.size===2&&e.pointerType==='touch'&&!moveMode){
+      const pair=touchPair();
+      const hit=logoDrag||viewer.pickMark({clientX:pair.x,clientY:pair.y})||viewer.pickMark(e);
+      const mark=activateMark(hit);
+      if(mark)logoPinch={mark,span:Math.max(1,pair.span),size:mark.size};
+      logoDrag=null;
+    }
   });
   canvas.addEventListener('pointermove',e=>{
     const last=pointers.get(e.pointerId);
@@ -415,6 +435,20 @@
     const previous=pointers.size===2?touchPair():null;
     pointers.set(e.pointerId,e);
     const dx=e.clientX-last.clientX,dy=e.clientY-last.clientY;
+    if(logoPinch){
+      // Ignore the trailing finger until both fingers lift to prevent accidental orbit.
+      if(pointers.size===2){
+        const size=Math.round(logoPinch.size*touchPair().span/logoPinch.span);
+        logoPinch.mark.size=Math.max(10,Math.min(300,size));
+        viewer.setMarks(design().marks);syncValues();
+      }
+      return;
+    }
+    if(logoDrag&&pointers.size===1){
+      const mark=design().marks[logoDrag.key],pos=logoDrag.move(e);
+      if(mark&&pos){Object.assign(mark,pos);viewer.setMarks(design().marks);syncValues();}
+      return;
+    }
     if(previous){
       const pair=touchPair();
       if(previous.span>1&&pair.span>1)viewer.gesture(pair.x-previous.x,pair.y-previous.y,pair.span/previous.span,previous.angle-pair.angle);
@@ -422,9 +456,17 @@
     else if(e.shiftKey)viewer.turn(0,0,-dx*.01);
     else viewer.turn(dx*.009,dy*.009);
   });
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>pointers.delete(e.pointerId));
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(pointers.delete(e.pointerId))logoDrag=null;if(!pointers.size)logoPinch=null;});
   canvas.addEventListener('wheel',e=>{
-    if(!viewer||document.activeElement!==canvas||e.ctrlKey)return;
+    if(!viewer||e.ctrlKey||pointers.size)return;
+    const mark=!moveMode&&activateMark(viewer.pickMark(e));
+    if(mark){
+      e.preventDefault();rotate(false);
+      const step=e.deltaMode?Math.sign(e.deltaY)*5:Math.sign(e.deltaY)*Math.max(1,Math.min(15,Math.round(Math.abs(e.deltaY)/12)));
+      mark.size=Math.max(10,Math.min(300,mark.size-step));
+      viewer.setMarks(design().marks);syncValues();return;
+    }
+    if(document.activeElement!==canvas)return;
     e.preventDefault();viewer.magnify(Math.exp(-e.deltaY*.0015));
   },{passive:false});
   canvas.addEventListener('keydown',e=>{
@@ -513,7 +555,7 @@
   });
   function loadScript(file){
     return new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.async=false;script.src='assets/js/'+file+'.js?v=8';
+      const script=document.createElement('script');script.async=false;script.src='assets/js/'+file+'.js?v=9';
       script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
     });
   }

@@ -193,7 +193,7 @@ window.createClubViewer = function createClubViewer(canvas) {
   const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
   const textures=new Map();
 
-  function placeMark(uniforms,index,area,mark){
+  function placeMark(uniforms,index,area,mark,key){
     let map=textures.get(mark.image);
     if(!map){
       map=new T.CanvasTexture(mark.image);
@@ -229,6 +229,7 @@ window.createClubViewer = function createClubViewer(canvas) {
       const over=Math.max(0,Math.abs(distance)+bw*k/2-area.span*.36);
       area.follow=Math.sign(distance)*Math.min(Math.abs(distance),over*.6);
     }
+    placements.push({key,area,zone:uniforms.zones.value[index],zero,freeX,freeY:area.areaH-bh*k,midX,x,y});
     ink.set(w*k,h*k,c,s);
     if(area.part==='head'){
       plane.makeRotationFromEuler(area.rotation).setPosition(-x,-y,-area.depth);
@@ -236,7 +237,9 @@ window.createClubViewer = function createClubViewer(canvas) {
       plane.makeScale(area.side,area.radius,1).setPosition(x,y,0);
     }
   }
+  const placements=[];
   function applyMarks(marks){
+    placements.length=0;
     for(const zone of Object.values(areas))zone.follow=0;
     const used=new Set();
     const counts={head:0,shaft:0,grip:0};
@@ -250,7 +253,7 @@ window.createClubViewer = function createClubViewer(canvas) {
       const area=areas[key];
       if(!area)continue;
       used.add(mark.image);
-      placeMark(prints[area.part],counts[area.part]++,area,mark);
+      placeMark(prints[area.part],counts[area.part]++,area,mark,key);
     }
     for(const [img,map] of textures)if(!used.has(img)){
       map.dispose();
@@ -259,6 +262,60 @@ window.createClubViewer = function createClubViewer(canvas) {
     if(model.backTrim)model.backTrim.visible=!marks.back;
     model.stripes[0].visible=!marks.gripBack;
     model.stripes[1].visible=!marks.grip;
+  }
+  // Match the shader's planar and cylindrical coordinates on the nearest visible mesh.
+  const picker=new T.Raycaster();
+  function pointerRay(e){
+    const r=canvas.getBoundingClientRect();
+    picker.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera);
+    return picker.ray;
+  }
+  function pickMark(e){
+    if(!model||!placements.length)return null;
+    pointerRay(e);
+    const hit=picker.intersectObject(model.group,true).find(h=>h.object.visible);
+    if(!hit)return null;
+    const obj=hit.object,mat=Array.isArray(obj.material)?obj.material[hit.face.materialIndex]:obj.material;
+    const inverse=obj.matrixWorld.clone().invert();
+    const normal=hit.face.normal.clone().transformDirection(obj.matrixWorld);
+    const tangent=new T.Plane().setFromNormalAndCoplanarPoint(normal,hit.point);
+    for(let i=placements.length-1;i>=0;i--){
+      const {key,area,zone,zero,freeX,freeY,midX,x,y}=placements[i];
+      if(mat.uniforms?.zones!==prints[area.part].zones)continue;
+      const {ink,plane}=zone;
+      const coords=point=>{
+        if(area.part==='head')return point.clone().applyMatrix4(worldToClub.value).applyMatrix4(plane);
+        const q=point.clone().applyMatrix4(inverse);
+        return V(q.y-x,-Math.atan2(area.side*q.x,area.side*q.z)*area.radius-y,1);
+      };
+      const start=coords(hit.point);
+      if(start.z<0||Math.abs(ink.z*start.x-ink.w*start.y)>ink.x/2||
+          Math.abs(ink.w*start.x+ink.z*start.y)>ink.y/2)continue;
+      if(area.part==='head'&&normal.clone().transformDirection(worldToClub.value).transformDirection(plane).z<.2)continue;
+      const origin=hit.point.clone();
+      function offset(value,center,mid,span){
+        const travel=span/2+(value<center?center-mid:mid-center);
+        return Math.round(clamp((value-center)*150/Math.max(.0001,travel),-150,150));
+      }
+      return {key,move(event){
+        const point=pointerRay(event).intersectPlane(tangent,V(0,0,0));
+        if(!point)return;
+        const delta=point.sub(origin);
+        let dx,dy;
+        if(area.part==='head'){
+          delta.applyMatrix3(new T.Matrix3().setFromMatrix4(worldToClub.value))
+            .applyMatrix3(new T.Matrix3().setFromMatrix4(plane));
+          dx=delta.x;dy=delta.y;
+        }else{
+          const q=origin.clone().applyMatrix4(inverse);
+          delta.applyMatrix3(new T.Matrix3().setFromMatrix4(inverse));
+          dx=delta.y;
+          dy=area.radius*(q.x*delta.z-q.z*delta.x)/(q.x*q.x+q.z*q.z);
+        }
+        return {x:offset(x+dx,zero,midX,freeX),y:offset(y+dy,area.y,area.y,freeY)};
+      }};
+    }
+    return null;
   }
   function setMarks(marks){applyMarks(marks);draw();}
   function draw(){
@@ -392,5 +449,5 @@ window.createClubViewer = function createClubViewer(canvas) {
       orbit.copy(saved.orbit);shift.copy(saved.shift);draw();
     }
   }
-  return {snapshotViews,setConfig,setView,setMarks,turn,pan,gesture,magnify,play,draw};
+  return {pickMark,snapshotViews,setConfig,setView,setMarks,turn,pan,gesture,magnify,play,draw};
 };
