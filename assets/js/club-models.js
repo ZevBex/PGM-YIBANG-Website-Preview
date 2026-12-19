@@ -26,8 +26,11 @@
     const positions = Float32Array.from(decode('p', Int16Array), v=>v/400);
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
-    geo.setAttribute('normal',new THREE.BufferAttribute(decode('n',Int8Array),3,true));
-    geo.setIndex(new THREE.BufferAttribute(decode('i',Uint16Array),1));
+    geo.setAttribute('normal',new THREE.BufferAttribute(decode('n',Int16Array),3,true));
+    // Consecutive index differences fit in 16 bits even on the finer STEP mesh.
+    let index=0;
+    const indices=Uint32Array.from(decode('i',Int16Array),delta=>index+=delta);
+    geo.setIndex(new THREE.BufferAttribute(indices,1));
     geo.translate(0,-32,10);
     return geo;
   }
@@ -36,11 +39,7 @@
   // cutting away material or replacing the crown, sole or striking face.
   function driver(m) {
     const group=new T.Group(), geo=driverGeometry();
-    const regions=[
-      [8457,8637,2],[12808,12950,3],[13989,14444,1],[16551,16747,3],
-      [20872,20942,2],[35661,35824,3],[39462,39608,2],[43416,43532,3],
-      [53566,54820,2],[66749,66831,3],[83171,83777,2]
-    ];
+    const regions=window.MG033.regions;
     let offset=0;
     for(const [start,end,id] of regions){
       geo.addGroup(offset,3*start-offset,0);

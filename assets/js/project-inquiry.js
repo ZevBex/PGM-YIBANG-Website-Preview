@@ -139,9 +139,9 @@
   else logoPositions.back = ['杆头背面', 'Clubhead back'];
   if (club === 'putter') logoPositions.top = ['杆头顶部', 'Clubhead top'];
   const logoFields = [
-    { key: 'logoSize', zh: '缩放', en: 'Scale', min: 25, max: 200, unit: '%' },
-    { key: 'logoX', zh: '水平偏移', en: 'Horizontal offset', min: -100, max: 100, unit: '%' },
-    { key: 'logoY', zh: '垂直偏移', en: 'Vertical offset', min: -100, max: 100, unit: '%' },
+    { key: 'logoSize', zh: '缩放', en: 'Scale', min: 10, max: 300, unit: '%' },
+    { key: 'logoX', zh: '水平偏移', en: 'Horizontal offset', min: -150, max: 150, unit: '%' },
+    { key: 'logoY', zh: '垂直偏移', en: 'Vertical offset', min: -150, max: 150, unit: '%' },
     { key: 'logoAngle', zh: '旋转', en: 'Rotation', min: -180, max: 180, unit: '°' }
   ];
 

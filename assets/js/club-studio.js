@@ -35,8 +35,8 @@
   };
   const defaults={size:100,x:0,y:0,angle:0};
   const ranges={
-    size:[['大小','Size'],25,200], x:[['水平','Horizontal'],-100,100],
-    y:[['垂直','Vertical'],-100,100], angle:[['旋转','Angle'],-180,180]
+    size:[['大小','Size'],10,300], x:[['水平','Horizontal'],-150,150],
+    y:[['垂直','Vertical'],-150,150], angle:[['旋转','Angle'],-180,180]
   };
   // Each club keeps its own placements for the lifetime of this page.
   // Only the decoded image can be shared. No two sliders edit the same object.
@@ -109,7 +109,7 @@
     </div>
     <div class="cs-guide">
       <span class="cs-count" role="status"></span>
-      <p class="cs-privacy">${pair(['建议使用透明底 PNG。咨询时自动带入原图和效果图，提交后发送。','Use a transparent PNG. Originals and previews are included when you submit your inquiry.'])}</p>
+      <p class="cs-privacy">${pair(['建议使用透明底 PNG。实际大小和移动范围随印刷区域及旋转角度调整。咨询时自动带入原图和效果图。','Use a transparent PNG. Size and movement depend on the print area and rotation. Your inquiry includes originals and previews.'])}</p>
     </div>
   </div>`;
   root.innerHTML=`<div class="cs-inner">
@@ -132,7 +132,7 @@
       ${logoPanel}
       <a class="cs-quote">${pair(['带此配置咨询','Inquire about this build'])}${icon('arrow')}</a></div>
     </div>
-    <p class="cs-note">${pair(['MG033 一号木杆头依工程文件建模。其余杆头、杆身、握把和配色为定制示意，实际效果以确认样品为准。','The MG033 driver head comes from the CAD file. All other heads, shafts, grips and finishes are illustrative. Refer to the approved sample for production.'])}</p>
+    <p class="cs-note">${pair(['MG033 一号木杆头基于工程文件建模，打击面与底部外观为定制示意。所有配置以确认样品为准。','The MG033 driver head is based on CAD data, with an illustrative face insert and sole finish. All configurations are subject to sample approval.'])}</p>
   </div>`;
   const find=sel=>root.querySelector(sel), all=sel=>root.querySelectorAll(sel);
   const canvas=find('canvas'),status=find('.cs-status');
@@ -513,7 +513,7 @@
   });
   function loadScript(file){
     return new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.async=false;script.src='assets/js/'+file+'.js?v=4';
+      const script=document.createElement('script');script.async=false;script.src='assets/js/'+file+'.js?v=8';
       script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
     });
   }
