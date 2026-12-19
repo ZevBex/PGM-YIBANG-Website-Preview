@@ -285,7 +285,7 @@
     for(const [id,{size,x,y,angle}] of Object.entries(design().marks)){
       query.append('mark',[id,size,x,y,angle].join(','));
     }
-    find('.cs-quote').href='project-inquiry.html?'+query+'#project-inquiry-form';
+    find('.cs-quote').href='contact.html?'+query+'#project-inquiry-form';
   }
   function reuseOptions(){
     const row=find('.cs-reuse'),list=row.querySelector('div');
@@ -449,9 +449,9 @@
     viewer.draw();ctx.drawImage(canvas,0,0,1500,h);
     ctx.fillStyle='#fff';ctx.fillRect(0,h,1500,170);
     const lang=language();
-    ctx.fillStyle='#0b211b';ctx.font='bold 38px sans-serif';
+    ctx.fillStyle='#0b211b';ctx.font='bold 38px "Microsoft YaHei",Arial,sans-serif';
     ctx.fillText('PGM  /  '+(config.club==='driver'?'MG033  ':'')+clubs[config.club][lang]+'    ·    '+['3D 定制示意','3D concept'][lang],60,h+65);
-    ctx.font='30px sans-serif';
+    ctx.font='30px "Microsoft YaHei",Arial,sans-serif';
     ctx.fillText(Object.entries(options).map(([k,o])=>o.label[lang]+'  '+colorName(k,lang)).join('     /     '),60,h+122,1380);
     return output;
   }
@@ -484,7 +484,7 @@
           const w=canvas.width*scale,h=canvas.height*scale;
           ctx.fillStyle='#15382e';ctx.fillRect(x+2,y+2,cellW-4,cellH-50);
           ctx.drawImage(canvas,x+(cellW-w)/2,y+2+(cellH-50-h)/2,w,h);
-          ctx.fillStyle='#102c21';ctx.font='24px sans-serif';
+          ctx.fillStyle='#102c21';ctx.font='24px "Microsoft YaHei",Arial,sans-serif';
           ctx.fillText(name,x+20,y+cellH-15);
           const file=mark.image.original;
           if(!originals.has(file))originals.set(file,[]);

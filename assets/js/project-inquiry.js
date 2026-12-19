@@ -3,6 +3,7 @@
   if (!form) return;
 
   const params = new URLSearchParams(window.location.search);
+  if(params.get('submitted')==='1') document.getElementById('sent').hidden=false;
   const byId = id => document.getElementById(id);
   const projectSelect = byId('inquiry-project-type');
   const projectTypeHidden = byId('inquiry-project-type-context');
@@ -18,6 +19,33 @@
   const fileError = byId('inquiry-file-error');
   const submitButton = form.querySelector('button[type="submit"]');
 
+  const replyTo = byId('inquiry-reply-to');
+  const contactDetails = byId('inquiry-contact-details');
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const digitsOnly = value => (value.match(/\d/g) || []).length;
+
+  function validateContactDetails() {
+    if (!contactDetails) return true;
+    const value = contactDetails.value.trim();
+    if (!value) {
+      contactDetails.setCustomValidity('');
+      if (replyTo) replyTo.value = '';
+      return false;
+    }
+    const isEmail = emailPattern.test(value);
+    const isPhone = digitsOnly(value) >= 7;
+    if (isEmail || isPhone) {
+      contactDetails.setCustomValidity('');
+      if (replyTo) replyTo.value = isEmail ? value : '';
+      return true;
+    }
+    contactDetails.setCustomValidity(document.body.dataset.lang === 'zh'
+      ? '请输入有效的邮箱地址或 WhatsApp 号码。'
+      : 'Please enter a valid email address or WhatsApp number.');
+    if (replyTo) replyTo.value = '';
+    return false;
+  }
+  contactDetails.addEventListener('input',validateContactDetails);
   const projectLabels = {
     'pgm-brand-distribution': 'PGM Brand Distribution',
     'private-label-oem': 'Private Label / OEM',
@@ -50,7 +78,17 @@
     simulator: 'Golf Simulators & Equipment'
   };
 
-  // The preview passes preset IDs or RGB values and layout settings, never a logo file.
+  const factoryVisit = params.get('source') === 'factory-visit' && params.get('type') === 'manufacturing-project';
+  if (factoryVisit) {
+    byId('inquiry-default-title').hidden = true;
+    byId('inquiry-visit-title').hidden = false;
+    byId('inquiry-visit-hint').hidden = false;
+    const visit = byId('inquiry-visit');
+    visit.disabled = false;
+    visit.hidden = false;
+  }
+
+  // The URL contains the preview settings. Files are restored separately.
   const fromPreview = params.get('source') === 'club-3d';
   const previewClubs = {
     driver: ['MG033 一号木', 'MG033 driver'],
@@ -151,10 +189,18 @@
     }).join('\n');
   }
 
-  function updatePreviewBrief() {
+  function updateBrief() {
     // Keep user edits, including a deliberately cleared or restored draft.
-    if (!previewClub || !brief || brief.value !== generatedBrief) return;
+    if (!brief || brief.value !== generatedBrief) return;
     const chinese = document.body.dataset.lang === 'zh';
+    if (factoryVisit) {
+      generatedBrief = chinese
+        ? '我想预约到佛山工厂验厂，请联系我确认来访时间和可参观的生产工序。'
+        : 'I would like to visit your factory in Foshan. Please contact me to confirm the date and which production areas I can visit.';
+      brief.value = generatedBrief;
+      return;
+    }
+    if (!previewClub) return;
     const choices = [];
     for (const [key, options] of Object.entries(previewOptions)) {
       const option = params.get(key);
@@ -180,7 +226,7 @@
   const source = params.get('source') || referrerPath;
   const categoryValue = categoryLabels[category.toLowerCase()] || category;
 
-  if (projectSelect && (!fromPreview || !projectSelect.value) && projectType && [...projectSelect.options].some(option => option.value === projectType)) {
+  if (projectSelect && (!projectSelect.value || !(fromPreview || factoryVisit)) && projectType && [...projectSelect.options].some(option => option.value === projectType)) {
     projectSelect.value = projectType;
   }
   if (product) {
@@ -209,13 +255,13 @@
       .map(input => input.value);
     if (projectTypeHidden) projectTypeHidden.value = selectedTypeLabel;
     if (categorySummary) categorySummary.value = selectedCategories.join(', ') || categoryValue || 'Not specified';
-    if (categoryHidden && (fromPreview || !categoryHidden.value)) categoryHidden.value = selectedCategories.join(', ');
+    if (categoryHidden && (fromPreview || !categoryHidden.value)) categoryHidden.value = selectedCategories.join(', ') || categoryToSelect || '';
     if (productHidden && !productHidden.value) productHidden.value = byId('inquiry-product-reference')?.value || '';
-    if (subject) subject.value = `New Project Inquiry | ${selectedTypeLabel || 'General'} | PGM × YIBANG`;
+    if (subject) subject.value = `${factoryVisit ? 'Factory Visit Request' : 'New Project Inquiry'} | ${selectedTypeLabel || 'General'} | PGM × YIBANG`;
     const language = document.body.dataset.lang || 'en';
     if (languageHidden) languageHidden.value = language;
     if (nextUrl) {
-      const url = new URL('project-inquiry-success.html', window.location.href);
+      const url = new URL('contact.html?submitted=1#sent', window.location.href);
       url.searchParams.set('lang', language);
       nextUrl.value = url.href;
     }
@@ -261,7 +307,7 @@
   }
   fileInputs.forEach(input => input.addEventListener('change', updateFileState));
   document.addEventListener('site-language-change', () => {
-    updatePreviewBrief();
+    updateBrief();
     updateHiddenFields();
     updateFileState();
   });
@@ -322,6 +368,7 @@
   loadDraft();
 
   form.addEventListener('submit', event => {
+    if(!validateContactDetails()){event.preventDefault();contactDetails.reportValidity();return;}
     if(preparing){event.preventDefault();return;}
     updateHiddenFields();
     if (!updateFileState()) {
@@ -336,7 +383,7 @@
     }
   });
 
-  updatePreviewBrief();
+  updateBrief();
   updateHiddenFields();
   updateFileState();
 })();

@@ -79,7 +79,7 @@ body[data-lang="en"] .club-studio .cs-title h2 {font:400 clamp(34px,3.6vw,60px)/
 .cs-custom span {display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:linear-gradient(white,white) padding-box,conic-gradient(#cd5248,#eab554,#43a66e,#4282b9,#895aaa,#cd5248) border-box;border:2px solid transparent;font:500 18px/1 var(--sans)}
 .cs-custom.active span {background:var(--tone);font-size:0;outline:1.5px solid var(--ink);outline-offset:4px}
 .cs-custom input:is(:focus-visible,:hover)+span {outline:2px solid #997338;outline-offset:4px}
-.cs-hex {float:right;margin-top:-25px;border:1px solid #d5dfda;border-radius:3px;font:13px/1.6 Consolas,monospace;width:82px;text-align:center;padding:3px;color:var(--ink);background:white}
+.cs-hex {float:right;margin-top:-25px;border:1px solid #d5dfda;border-radius:3px;font:13px/1.6 var(--sans);width:82px;text-align:center;padding:3px;color:var(--ink);background:white}
 .cs-hex:focus {border-color:#94723a;outline-offset:1px}
 .cs-row {padding-bottom:10px}
 .cs-palette {gap:6px}

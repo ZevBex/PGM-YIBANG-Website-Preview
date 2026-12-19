@@ -8,8 +8,17 @@
 <meta content="Start a conversation with PGM × YIBANG. Share your name, email or WhatsApp and what you are interested in." name="description"/>
 <title data-zh-label="联系我们 | PGM × YIBANG">Contact | PGM × YIBANG</title>
 <link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml" sizes="any"/>
-<link href="assets/css/site.css?v=3.2" rel="stylesheet"/>
+<link href="assets/css/site.css?v=3.4" rel="stylesheet"/>
 <link href="assets/css/contact.css?v=3.2" rel="stylesheet"/>
+<style>
+#club-attachments{grid-column:1/-1;border:1px solid #ccd9d2;padding:18px;margin:16px 0;color:#15382e}
+#club-attachments p{font-size:14px;margin:8px 0 14px}
+#club-attachments a img{width:100%;max-height:360px;object-fit:contain;background:#15382e;cursor:zoom-in}
+#club-attachments label{display:flex;align-items:center;gap:12px;font-size:14px;padding:10px 0;overflow-wrap:anywhere;cursor:pointer}
+#club-attachments label img{width:62px;height:44px;object-fit:contain;background:#82928a}
+#club-attachments input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#15382e}
+#draft-error{color:#983721}
+</style>
 </head>
 <body class="contact-page" id="top" data-lang="zh">
 <a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-zh">跳转至正文</span></a>
@@ -21,8 +30,7 @@
       <span class="brand-yibang"><strong>YIBANG</strong><small>GOLF ENGINEERING</small></span>
     </a>
     <nav aria-label="主导航" class="primary-nav" id="primary-nav">
-      <a href="index.html"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
-      <a href="manufacturing.html"><span class="lang-zh">生产制造</span><span class="lang-en">Manufacturing</span></a>
+      <a href="index.html"><span class="lang-zh">生产制造</span><span class="lang-en">Manufacturing</span></a>
       <a href="oem-odm.html"><span class="lang-zh">定制代工</span><span class="lang-en">OEM / ODM</span></a>
       <a href="brand-heritage.html"><span class="lang-zh">品牌实力</span><span class="lang-en">Brand</span></a>
       <a href="contact.html" aria-current="page"><span class="lang-zh">合作联系</span><span class="lang-en">Contact</span></a>
@@ -32,13 +40,14 @@
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>
         <span class="lang-zh" lang="en">EN</span><span class="lang-en" lang="zh-CN">中文</span>
       </button>
-      <a class="header-cta" href="project-inquiry.html#project-inquiry-form"><span class="lang-zh">项目咨询</span><span class="lang-en">Start a project</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="header-cta" href="#project-inquiry-form"><span class="lang-zh">项目咨询</span><span class="lang-en">Start a project</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <button aria-controls="primary-nav" aria-expanded="false" aria-label="打开导航" class="menu-toggle" type="button"><span></span><span></span></button>
     </div>
   </div>
 </header>
 <main id="main">
 <section class="contact-hero">
+<div id="sent" hidden role="status" class="contact-shell" style="background:#fff;color:#0b211b;padding:24px;scroll-margin-top:110px"><span class="lang-zh">项目需求已提交，感谢您的联系。</span><span class="lang-en">Thank you. Your inquiry has been submitted.</span></div>
 <div class="contact-shell contact-hero-grid">
 <div class="contact-hero-copy">
 <p class="contact-eyebrow"><span class="gold-dot"></span><span class="lang-en">GLOBAL BUSINESS / CONTACT &amp; PROJECT INQUIRY</span><span class="lang-zh">全球商务 / 联系我们与项目需求提交</span></p>
@@ -71,10 +80,10 @@
 </aside>
 <div class="contact-form-card" id="project-inquiry-form">
 <div class="contact-form-top">
-<div><span class="contact-form-overline">PGM × YIBANG / <span class="lang-en">CONTACT</span><span class="lang-zh">联系我们</span></span><h2><span class="lang-en">Send a quick inquiry</span><span class="lang-zh">快速联系</span></h2></div>
+<div><span class="contact-form-overline">PGM × YIBANG / <span class="lang-en">CONTACT</span><span class="lang-zh">联系我们</span></span><h2 id="inquiry-default-title"><span class="lang-en">Send a quick inquiry</span><span class="lang-zh">快速联系</span></h2><h2 id="inquiry-visit-title" hidden><span class="lang-en">Request a factory visit</span><span class="lang-zh">预约验厂</span></h2></div>
 <span class="contact-form-required"><span class="lang-en">Only 2 required fields</span><span class="lang-zh">仅需填写 2 项</span></span>
 </div>
-<form action="https://formsubmit.co/tracy@pgmgolf.com" class="project-inquiry-form" id="project-inquiry-form-element" method="POST">
+<form action="https://formsubmit.co/tracy@pgmgolf.com" class="project-inquiry-form" id="project-inquiry-form-element" enctype="multipart/form-data" method="POST">
 <input id="inquiry-subject" name="_subject" type="hidden" value="New Contact Inquiry | PGM × YIBANG"/>
 <input name="_template" type="hidden" value="table"/>
 <input name="_captcha" type="hidden" value="false"/>
@@ -109,19 +118,45 @@
 <span><span class="lang-en">What are you interested in?</span><span class="lang-zh">您对哪方面感兴趣？</span></span>
 <select id="inquiry-project-type" name="interest_area">
 <option value="" data-zh-label="请选择感兴趣的方向（选填）">Select an area (optional)</option>
-<option value="golf-club-products" data-zh-label="高尔夫球杆产品">Golf Club Products</option>
+<option value="wholesale-product-purchasing" data-zh-label="高尔夫球杆产品">Golf Club Products</option>
 <option value="pgm-brand-distribution" data-zh-label="PGM 品牌经销">PGM Brand Distribution</option>
 <option value="private-label-oem" data-zh-label="自有品牌贴牌（OEM）">Private Label / OEM</option>
 <option value="new-product-development" data-zh-label="全新产品开发">New Product Development</option>
 <option value="co-brand-collaboration" data-zh-label="品牌联名合作">Co-brand Collaboration</option>
+<option value="manufacturing-project" data-zh-label="制造与工程项目">Manufacturing / Engineering Project</option>
 <option value="other-business-inquiry" data-zh-label="其他商务需求">Other Business Inquiry</option>
 </select>
 </label>
-<label class="inquiry-field contact-quick-field-full">
-<span><span class="lang-en">Your message</span><span class="lang-zh">简单留言</span><small class="contact-optional-label"><span class="lang-en">Optional</span><span class="lang-zh">选填</span></small></span>
-<textarea id="inquiry-message" maxlength="2000" name="message" placeholder="Tell us briefly what you are looking for..." data-zh-label="简单介绍您希望了解或采购的产品、合作方向等。" rows="4"></textarea>
-</label>
 </div>
+<fieldset class="inquiry-fieldset" id="inquiry-visit" hidden disabled>
+<legend><span><strong><span class="lang-en">Visit preferences</span><span class="lang-zh">来访意向</span></strong><small><span class="lang-en">Our team will contact you to confirm the date and areas open to visitors. Please wait for confirmation before making travel plans.</span><span class="lang-zh">我们将与您联系，确认可接待的日期和参观范围。请在收到确认后再安排行程。</span></small></span></legend>
+<div class="inquiry-fields inquiry-fields-two">
+<label class="inquiry-field"><span><span class="lang-en">Preferred date or date range</span><span class="lang-zh">意向来访日期或时间段</span></span><input type="text" name="visit_dates" maxlength="120" placeholder="Dates or a preferred week" data-zh-label="可填写具体日期或意向周次"/></label>
+<label class="inquiry-field"><span><span class="lang-en">Number of visitors</span><span class="lang-zh">预计来访人数</span></span><input type="number" min="1" step="1" name="visitor_count" placeholder="Group size" data-zh-label="请填写人数"/></label>
+</div>
+</fieldset>
+<fieldset class="inquiry-fieldset">
+<legend><span><strong><span class="lang-en">Project brief &amp; references</span><span class="lang-zh">项目描述与参考资料</span></strong><small><span class="lang-en">Optional</span><span class="lang-zh">选填</span></small></span></legend>
+<label class="inquiry-field inquiry-field-full"><span><span class="lang-en">Project description</span><span class="lang-zh">项目需求描述</span></span>
+<small id="inquiry-visit-hint" class="inquiry-field-hint" hidden><span class="lang-en">Tell us which products or processes you want to review, such as club assembly or final inspection. You can attach an audit checklist below.</span><span class="lang-zh">请补充想了解的产品或工序，例如整杆装配、成品检验。如有验厂清单，可在下方上传。</span></small>
+<textarea maxlength="5000" name="project_description" placeholder="Please describe the products, specifications, customization requirements, target market or any questions you would like us to review." data-zh-label="请描述产品、规格、定制要求、目标市场或希望我们评估的问题。" rows="6"></textarea>
+<small class="inquiry-field-hint" id="inquiry-logo-hint" hidden><span class="lang-en">The preview includes logo placements only. Attach the original artwork under “Other references” below. If you use different designs, include the placement in each file name.</span><span class="lang-zh">3D 预览仅带入 LOGO 布局，请在下方「其他参考资料」中另附原图。若有多款图案，建议在文件名中注明对应位置。</span></small>
+</label>
+<div id="club-attachments" hidden>
+<strong><span class="lang-zh">3D 定制附件</span><span class="lang-en">Your 3D design</span></strong>
+<p id="draft-loading"><span class="lang-zh">正在载入附件…</span><span class="lang-en">Loading files…</span></p>
+<p id="draft-ready" hidden><span class="lang-zh">已勾选的文件会随表单发送。点击效果图查看大图。</span><span class="lang-en">Checked files will be sent with this inquiry. Click the preview to enlarge.</span></p>
+<p id="draft-error" hidden role="alert"><span class="lang-zh">未能恢复定制附件。请返回定制页重新带入，或在下方手动添加文件。</span><span class="lang-en">Attachments unavailable. Return to the configurator or add files below.</span></p>
+</div>
+<div class="inquiry-upload-heading"><span><span class="lang-en">Reference files</span><span class="lang-zh">参考文件上传</span></span><small><span class="lang-en">Optional · Up to 10 MB in total</span><span class="lang-zh">选填 · 文件总大小不超过 10 MB</span></small></div>
+<div class="inquiry-upload-grid">
+<label class="inquiry-upload"><span class="inquiry-upload-icon">01</span><strong><span class="lang-en">Product images</span><span class="lang-zh">产品图片</span></strong><small><span class="lang-en">JPG, PNG, WEBP</span><span class="lang-zh">产品实拍或参考图片</span></small><input accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" id="inquiry-product-images" name="product_images" type="file"/><span class="inquiry-file-name" data-file-name="inquiry-product-images">No file selected</span></label>
+<label class="inquiry-upload"><span class="inquiry-upload-icon">02</span><strong><span class="lang-en">Drawings / specifications</span><span class="lang-zh">图纸 / 规格文件</span></strong><small><span class="lang-en">PDF, DOC, XLS, DWG, DXF</span><span class="lang-zh">图纸、参数表或技术文件</span></small><input accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf,.step,.stp,application/pdf" id="inquiry-technical-drawings" name="technical_drawings" type="file"/><span class="inquiry-file-name" data-file-name="inquiry-technical-drawings">No file selected</span></label>
+<label class="inquiry-upload"><span class="inquiry-upload-icon">03</span><strong><span class="lang-en">Other references</span><span class="lang-zh">其他参考资料</span></strong><small><span class="lang-en">PDF, images or documents · Select multiple</span><span class="lang-zh">图片、文档等，可多选</span></small><input accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.dwg,.dxf,.step,.stp" id="inquiry-other-references" name="other_references" type="file" multiple/><span class="inquiry-file-name" data-file-name="inquiry-other-references">No file selected</span></label>
+</div>
+<p class="inquiry-upload-limit"><span class="lang-en">Combined attachment size must not exceed 10 MB.</span><span class="lang-zh">所有附件合计不得超过 10 MB。</span></p>
+<p aria-live="polite" class="inquiry-file-error" id="inquiry-file-error" role="alert"></p>
+</fieldset>
 <p class="contact-quick-privacy">
 <span class="lang-en">By sending this inquiry, you agree that your contact details will be processed by our form service and shared with PGM × YIBANG solely so we can respond to you. <a href="https://formsubmit.co/privacy.pdf" rel="noopener" target="_blank">Privacy policy ↗</a></span>
 <span class="lang-zh">提交即表示您同意表单服务处理您的联系信息，并将其发送给 PGM × YIBANG，仅用于回复本次咨询。<a href="https://formsubmit.co/privacy.pdf" rel="noopener" target="_blank">查看隐私政策 ↗</a></span>
@@ -135,7 +170,6 @@
 <span class="lang-en">SEND INQUIRY</span><span class="lang-zh">提交联系需求</span><b aria-hidden="true">↗</b>
 </button>
 </div>
-<a class="contact-full-rfq-link" href="project-inquiry.html"><span class="lang-en">Already have a detailed project? Submit a full Project Inquiry ↗</span><span class="lang-zh">已经有明确项目计划？填写完整项目需求表 ↗</span></a>
 </form>
 </div>
 </div>
@@ -146,10 +180,11 @@
 <div class="contact-bottom-actions">
 <div class="footer-contact-pair">
 <a class="footer-contact-whatsapp" href="https://wa.me/8613670670576" rel="noopener" target="_blank"><span class="lang-en">Chat on WhatsApp</span><span class="lang-zh">WhatsApp 商务沟通</span><span aria-hidden="true">↗</span></a>
-<a class="footer-contact-link" href="contact.html#project-inquiry-form"><span class="lang-en">Contact Us</span><span class="lang-zh">联系我们</span><span aria-hidden="true">&#8599;</span></a>
+<a class="footer-contact-link" href="#project-inquiry-form"><span class="lang-en">Contact Us</span><span class="lang-zh">联系我们</span><span aria-hidden="true">&#8599;</span></a>
 </div>
 </div>
 </div>
+</section>
 </section>
 </main>
 <footer class="site-footer">
@@ -163,16 +198,17 @@
       <small class="copyright">© <span id="year">2026</span> PGM × YIBANG</small>
     </p>
     <div class="footer-links">
-      <a href="products.html#collection"><span class="lang-zh">球杆产品</span><span class="lang-en">Golf clubs</span></a>
-      <a href="quality-engineering.html"><span class="lang-zh">工程品质</span><span class="lang-en">Quality</span></a>
-      <a href="partnership-solutions.html"><span class="lang-zh">合作模式</span><span class="lang-en">Partnerships</span></a>
-      <a href="contact.html"><span class="lang-zh">联系我们</span><span class="lang-en">Contact us</span></a>
+      <a href="index.html"><span class="lang-zh">生产制造</span><span class="lang-en">Manufacturing</span></a>
+      <a href="oem-odm.html"><span class="lang-zh">定制代工</span><span class="lang-en">OEM / ODM</span></a>
+      <a href="brand-heritage.html"><span class="lang-zh">品牌实力</span><span class="lang-en">Brand</span></a>
+      <a href="contact.html"><span class="lang-zh">合作联系</span><span class="lang-en">Contact</span></a>
     </div>
   </div>
 </footer>
 <a aria-label="Chat on WhatsApp" class="floating-whatsapp" href="https://wa.me/8613670670576" rel="noopener" target="_blank"><span>WA</span></a>
 <button aria-label="Back to top" class="back-to-top" type="button">↑</button>
 <script src="assets/js/site.js?v=3.0"></script>
-<script src="assets/js/contact.js?v=form-language"></script>
+<script src="assets/js/club-files.js?v=1"></script>
+<script src="assets/js/project-inquiry.js?v=7"></script>
 </body>
 </html>
